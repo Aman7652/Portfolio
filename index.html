@@ -3,62 +3,107 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Aman Kesarwani – Data Analyst & Power BI Specialist Personal Portfolio." />
-  <title>Aman Kesarwani | Data Analyst Portfolio</title>
+  <meta name="description" content="Dataloom by Aman Kesarwani — Data Analyst and Data Engineer based in Jaipur. SQL, Python, Power BI and AWS pipelines, dashboards, and automation delivered end to end." />
+  <title>Dataloom — From raw data to clear decisions. | Aman Kesarwani</title>
+  <link rel="canonical" href="https://aman-dataloom.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dataloom" />
+  <meta property="og:title" content="Dataloom — From raw data to clear decisions. | Aman Kesarwani" />
+  <meta property="og:description" content="Data pipelines, Power BI dashboards, and automation built end to end by Aman Kesarwani (Jaipur, India · Remote)." />
+  <meta property="og:url" content="https://aman-dataloom.vercel.app/" />
+  <meta property="og:image" content="https://aman-dataloom.vercel.app/assets/logo/og-image.svg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dataloom — From raw data to clear decisions. | Aman Kesarwani" />
+  <meta name="twitter:description" content="Data pipelines, Power BI dashboards, and automation built end to end by Aman Kesarwani." />
+  <meta name="twitter:image" content="https://aman-dataloom.vercel.app/assets/logo/og-image.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="assets/main.css" />
+
+  <!-- Structured Data (Person & ProfessionalService) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Aman Kesarwani",
+        "jobTitle": "Data Analyst & Data Engineer",
+        "url": "https://aman-dataloom.vercel.app/",
+        "email": "mailto:amankesarwani0928@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jaipur",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://linkedin.com/in/aman7652",
+          "https://github.com/Aman7652"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "Dataloom",
+        "description": "From raw data to clear decisions. Freelance data pipelines, Power BI dashboards, and automation.",
+        "url": "https://aman-dataloom.vercel.app/",
+        "image": "https://aman-dataloom.vercel.app/assets/logo/og-image.svg",
+        "areaServed": "Worldwide",
+        "founder": {
+          "@type": "Person",
+          "name": "Aman Kesarwani"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-<a class="skip-link" href="#home">Skip to content</a>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="site-header">
   <div class="container navbar">
-    <a class="brand" href="#home" aria-label="Go to Home">
-      <!-- Logo as code (inline SVG) -->
-      <svg class="brand-logo" width="40" height="40" viewBox="0 0 64 64" role="img" aria-label="Aman Kesarwani logo" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="var(--accent)"/>
-            <stop offset="1" stop-color="var(--accent-2)"/>
-          </linearGradient>
-        </defs>
-        <rect x="6" y="6" width="52" height="52" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
-        <path d="M18 36c6-14 22-20 28-8 2 4 1 9-2 12-6 6-18 8-26-4z" fill="url(#g)" opacity="0.95"/>
-        <path d="M22 40c7 6 22 2 24-8" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="22" cy="25" r="3" fill="rgba(255,255,255,0.8)"/>
-      </svg>
+    <a class="brand" href="#home" aria-label="Dataloom Home">
+      <img class="brand-logo" src="/assets/logo/dataloom-mark-dark.svg" alt="Dataloom logo" width="40" height="40" />
       <div class="brand-title">
-        <strong>Aman Kesarwani</strong>
-        <span>Data Analyst Portfolio</span>
+        <strong>Dataloom</strong>
+        <span>From raw data to clear decisions.</span>
       </div>
     </a>
 
-    <nav class="nav" data-nav aria-label="Primary">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
       <a href="#services">Services</a>
-      <a href="#portfolio">Projects</a>
-      <a href="#experience">Experience & Resume</a>
-      <a href="#contact">Contact</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#tech-stack">Tech Stack</a>
+      <a href="#reviews">Reviews</a>
+      <button id="theme-toggle" type="button" class="btn small ghost" onclick="toggleTheme()" aria-label="Toggle light or dark theme" title="Toggle theme">☀️</button>
+      <a href="#contact" class="btn small primary">Hire Me</a>
     </nav>
 
-    <button class="btn small menu-btn" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="btn small menu-btn" data-menu-btn aria-expanded="false" aria-controls="primary-nav">Menu</button>
   </div>
 </header>
 
-<main>
+<main id="main-content">
   <!-- HOME / HERO -->
   <section id="home" class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="badge"><i></i> Data Analyst • Power BI • Python • SQL</div>
-        <h1>Hi, I'm Aman Kesarwani. I transform data & code into actionable business value.</h1>
+        <div class="badge"><i></i> Dataloom · Jaipur, India · Remote</div>
+        <h1>I design data pipelines, dashboards and automation that your business can run on.</h1>
         <p class="lead">
-          Computer Science undergraduate, Power BI Intern, and Data Analyst specializing in interactive dashboards, SQL database design, Python automation, and modern full-stack web applications.
+          Data Analyst and Data Engineer based in Jaipur. SQL, Python, Power BI and AWS, delivered end to end.
         </p>
 
         <div class="hero-actions">
-          <a class="btn primary" href="#portfolio">Explore Projects</a>
-          <a class="btn" href="#experience">View Resume</a>
+          <button type="button" class="btn primary" onclick="openBookingModal()">Book a Free Call</button>
+          <a class="btn" href="#case-studies">View Case Studies</a>
         </div>
       </div>
 
@@ -105,287 +150,259 @@
         </div>
 
         <div class="stat-row">
-          <div class="stat"><strong>4+</strong><span>Featured Projects</span></div>
-          <div class="stat"><strong>4</strong><span>Certifications</span></div>
+          <div class="stat"><strong>5</strong><span>Projects</span></div>
+          <div class="stat"><strong>9</strong><span>Certifications</span></div>
           <div class="stat"><strong>1st</strong><span>Brain Wars Quiz</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>About Me</h2>
-          <p>Analytical problem solver, data storyteller, and full-stack developer.</p>
-        </div>
-        <span class="pill">Data & Code</span>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="margin:0 0 10px;">My Technical Specialization</h3>
-          <p style="margin:0; color:var(--muted);">
-            Detail-oriented Data Analyst with hands-on experience in <b>SQL</b>, <b>Python</b>, and <b>Power BI</b>. Specialized in transforming raw marketplace datasets into actionable strategic insights that drive business decisions, optimize supply chain efficiency, and monitor operational KPIs.
-          </p>
-
-          <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
-            <span class="kbd">SQL (MySQL)</span>
-            <span class="kbd">Python (Pandas/NumPy)</span>
-            <span class="kbd">Power BI (DAX)</span>
-            <span class="kbd">Advanced Excel</span>
-            <span class="kbd">Flask & Web Development</span>
-            <span class="kbd">Git / GitHub</span>
-            <span class="kbd">AI Prompt Engineering</span>
-            <span class="kbd">AI-Assisted Development</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin:0 0 10px;">Key Strengths</h3>
-          <ul style="margin:0; padding-left:18px; color:var(--muted);">
-            <li>Creating executive dashboards with DAX & KPI retention metrics.</li>
-            <li>Database architecture using CTEs, Window Functions, & Data Pipelines.</li>
-            <li>Web scrapers and automation tools built with Python.</li>
-            <li>Highly proficient in leveraging AI tools for extremely efficient and rapid software development.</li>
-            <li>Delivering analytics reporting ahead of sprint deadlines.</li>
-            <li>1st Place Winner in 2025 Brain Wars Quiz Competition.</li>
-          </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
+  <!-- SERVICES (3 PILLARS) -->
   <section id="services" class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Data Analytics & Data Science Services</h2>
-          <p>End-to-end data processing, exploratory analysis, dashboard creation, and predictive insights.</p>
+          <h2>Services</h2>
+          <p>Focused, end-to-end delivery across analytics, data engineering, dashboards, automation, presentations, and SEO content.</p>
         </div>
-        <span class="pill">Core Expertise</span>
+        <span class="pill">Core Services</span>
       </div>
 
-      <div class="grid-3">
-        <div class="card feature">
-          <span class="pill">Power BI & DAX</span>
-          <h3>Executive BI Dashboards</h3>
-          <p>Interactive Power BI dashboards with complex DAX measures, KPI cards, custom slicers, and real-time operational metrics.</p>
-        </div>
-
-        <div class="card feature">
-          <span class="pill">Python & Data Science</span>
-          <h3>Exploratory Data Analysis (EDA)</h3>
-          <p>Statistical analysis, trend discovery, data mining, and visual insights using Pandas, NumPy, Matplotlib, and Seaborn.</p>
-        </div>
-
-        <div class="card feature">
-          <span class="pill">SQL & Databases</span>
-          <h3>SQL Analytics & Database Architecture</h3>
-          <p>Relational schema design, complex queries using CTEs, Window Functions, aggregations, joins, and automated pipelines.</p>
-        </div>
-
-        <div class="card feature">
-          <span class="pill">Predictive Analytics</span>
-          <h3>Machine Learning & Modeling</h3>
-          <p>Data preprocessing, feature engineering, statistical modeling, and predictive analytics to drive business decisions.</p>
-        </div>
-
-        <div class="card feature">
-          <span class="pill">Advanced Excel</span>
-          <h3>Excel Modeling & Reporting</h3>
-          <p>Structured financial modeling, automated Pivot Tables, VLOOKUP/XLOOKUP formulas, data cleaning, and reporting.</p>
-        </div>
-
-        <div class="card feature">
-          <span class="pill">Data Storytelling</span>
-          <h3>Executive Data Storytelling</h3>
-          <p>Translating complex marketplace & operational datasets into clear executive presentations and strategic recommendations.</p>
-        </div>
+      <div id="services-grid" class="grid-3">
+        <!-- Populated dynamically from /data/services.json -->
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS SHOWCASE -->
-  <section id="portfolio" class="section">
+  <!-- FEATURED CASE STUDIES -->
+  <section id="case-studies" class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Projects Showcase</h2>
-          <p>Real-world Data Analytics, Database Systems, & Web Applications.</p>
+          <h2>Featured Case Studies</h2>
+          <p>Architecture, engineering decisions, and measurable outcomes.</p>
         </div>
-        <span class="pill">Featured Work</span>
+        <span class="pill">Deep Dives</span>
       </div>
 
-      <div class="grid-2">
-        <article class="card project-card">
-          <div>
-            <span class="pill" style="margin-bottom:8px;">Database Architecture</span>
-            <h3 style="margin:8px 0;">Geopolitical Aviation Risk & Impact System</h3>
-            <p style="color:var(--muted); margin:0 0 10px;">
-              Relational database system tracking operational disruptions, quantifying logistics & financial risks during global events. Integrated 7+ multi-format datasets via automated ingestion pipeline to benchmark fuel & route metrics using Window Functions & CTEs.
-            </p>
-            <div class="project-tags">
-              <span class="tag-pill">MySQL</span>
-              <span class="tag-pill">CTEs</span>
-              <span class="tag-pill">Window Functions</span>
-              <span class="tag-pill">Data Pipelines</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div>
-            <span class="pill" style="margin-bottom:8px;">Web Mining & AI Dev</span>
-            <h3 style="margin:8px 0;">Person LinkedIn Finder (Version-2)</h3>
-            <p style="color:var(--muted); margin:0 0 10px;">
-              Advanced python web search and profile matching engine. Developed exceptionally fast by expertly utilizing AI, demonstrating my capability to use large language models as pair programmers for complex scraping logic.
-            </p>
-            <div class="project-tags">
-              <span class="tag-pill">Python Flask</span>
-              <span class="tag-pill">Web Scraping</span>
-              <span class="tag-pill">Automation</span>
-              <span class="tag-pill">AI Collaboration</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div>
-            <span class="pill" style="margin-bottom:8px;">Business Intelligence</span>
-            <h3 style="margin:8px 0;">Cognifyz Power BI Analytics Dashboard</h3>
-            <p style="color:var(--muted); margin:0 0 10px;">
-              Interactive executive dashboards monitoring customer segments, historical sales patterns, operational KPIs, and customer retention metrics created using DAX and Power BI data models.
-            </p>
-            <div class="project-tags">
-              <span class="tag-pill">Power BI</span>
-              <span class="tag-pill">DAX</span>
-              <span class="tag-pill">Customer Retention</span>
-              <span class="tag-pill">Data Modeling</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div>
-            <span class="pill" style="margin-bottom:8px;">Full-Stack Web App</span>
-            <h3 style="margin:8px 0;">Aman Kesarwani Portfolio & Authentication Platform</h3>
-            <p style="color:var(--muted); margin:0 0 10px;">
-              Modern glassmorphism responsive web application featuring custom SVG illustrations, user authentication (Sign In & Register), session management, and SQLite database persistence.
-            </p>
-            <div class="project-tags">
-              <span class="tag-pill">HTML5 / CSS3</span>
-              <span class="tag-pill">JavaScript</span>
-              <span class="tag-pill">Python Flask</span>
-              <span class="tag-pill">SQLite DB</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div>
-            <span class="pill" style="margin-bottom:8px;">AI-Assisted Next.js App</span>
-            <h3 style="margin:8px 0;">ContentCraft AI</h3>
-            <p style="color:var(--muted); margin:0 0 10px;">
-              A full-stack Next.js application integrated with Google Genkit and Firebase, developed highly efficiently through advanced AI prompt engineering. Demonstrates expertise in leveraging AI to rapidly build modern web apps.
-            </p>
-            <div class="project-tags">
-              <span class="tag-pill">Next.js</span>
-              <span class="tag-pill">Genkit AI</span>
-              <span class="tag-pill">Tailwind CSS</span>
-              <span class="tag-pill">AI Prompting</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div>
-            <span class="pill" style="margin-bottom:8px;">AI-Accelerated Automation</span>
-            <h3 style="margin:8px 0;">LinkedIn iGaming Verification System</h3>
-            <p style="color:var(--muted); margin:0 0 10px;">
-              An automated classification system and interactive web app for verifying iGaming profiles. Architected and built efficiently by employing AI tools, translating complex business logic into robust Python and React code.
-            </p>
-            <div class="project-tags">
-              <span class="tag-pill">Python</span>
-              <span class="tag-pill">React</span>
-              <span class="tag-pill">Data Parsing</span>
-              <span class="tag-pill">AI-Driven Dev</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div>
-            <span class="pill" style="margin-bottom:8px;">Data Extraction Tool</span>
-            <h3 style="margin:8px 0;">Casino MapScraper (Version-2)</h3>
-            <p style="color:var(--muted); margin:0 0 10px;">
-              A backend/frontend solution to extract spatial data efficiently. Built leveraging AI capabilities to streamline development, proving a strong command over modern AI tools to dramatically reduce time-to-market.
-            </p>
-            <div class="project-tags">
-              <span class="tag-pill">Full-Stack</span>
-              <span class="tag-pill">Data Mining</span>
-              <span class="tag-pill">Python/JS</span>
-              <span class="tag-pill">AI Engineering</span>
-            </div>
-          </div>
-        </article>
+      <div id="case-studies-list" class="case-studies-stack">
+        <!-- Populated dynamically from /data/projects.json (featured: true) -->
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE & RESUME -->
+  <!-- HOW I WORK -->
+  <section id="how-i-work" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>How I Work</h2>
+          <p>A transparent, milestone-driven process from discovery to production handoff.</p>
+        </div>
+        <span class="pill">Process</span>
+      </div>
+
+      <div class="grid-4 process-grid">
+        <div class="card process-card">
+          <span class="process-step">01</span>
+          <h3>Discovery &amp; Audit</h3>
+          <p>We map your data sources, bottlenecks, and target KPIs in a 30-minute call and align on scope and timeline.</p>
+        </div>
+        <div class="card process-card">
+          <span class="process-step">02</span>
+          <h3>Architecture &amp; Build</h3>
+          <p>I design the schema, pipeline, dashboard, or automation workflow with clean, documented code and weekly demos.</p>
+        </div>
+        <div class="card process-card">
+          <span class="process-step">03</span>
+          <h3>Validation &amp; Handoff</h3>
+          <p>Every metric and job is tested against edge cases. You get full source code, documentation, and a walkthrough.</p>
+        </div>
+        <div class="card process-card">
+          <span class="process-step">04</span>
+          <h3>Support &amp; Iteration</h3>
+          <p>Post-launch monitoring, schema updates, or ongoing retainer support as your data volume grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="tech-stack" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Tech Stack</h2>
+          <p>Production tools I use across analytics, cloud pipelines, and automation.</p>
+        </div>
+        <span class="pill">Skills &amp; Tools</span>
+      </div>
+
+      <div class="stack-groups">
+        <div class="card stack-group">
+          <h3>Languages</h3>
+          <div class="chip-list">
+            <span class="chip">Python (Pandas, NumPy, Matplotlib, Seaborn)</span>
+            <span class="chip">SQL</span>
+            <span class="chip">DAX</span>
+            <span class="chip">VBA</span>
+            <span class="chip">Apps Script</span>
+            <span class="chip">Algorithmic Problem-Solving</span>
+          </div>
+        </div>
+
+        <div class="card stack-group">
+          <h3>Databases</h3>
+          <div class="chip-list">
+            <span class="chip">MySQL</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Athena SQL</span>
+          </div>
+        </div>
+
+        <div class="card stack-group">
+          <h3>Cloud &amp; Big Data</h3>
+          <div class="chip-list">
+            <span class="chip">AWS (S3, Lambda, Glue, Athena, EC2, EventBridge, QuickSight)</span>
+            <span class="chip">Azure Data Factory</span>
+            <span class="chip">PySpark</span>
+            <span class="chip">Apache Spark</span>
+            <span class="chip">Apache Kafka</span>
+            <span class="chip">Data Lakes</span>
+            <span class="chip">Delta Lake</span>
+            <span class="chip">ETL / Data Pipelines</span>
+          </div>
+        </div>
+
+        <div class="card stack-group">
+          <h3>BI &amp; Presentations</h3>
+          <div class="chip-list">
+            <span class="chip">Power BI (DAX)</span>
+            <span class="chip">Advanced Excel</span>
+            <span class="chip">Google Sheets</span>
+            <span class="chip">PowerPoint</span>
+            <span class="chip">Google Presentation</span>
+          </div>
+        </div>
+
+        <div class="card stack-group">
+          <h3>Tools</h3>
+          <div class="chip-list">
+            <span class="chip">Git / GitHub</span>
+            <span class="chip">Flask</span>
+            <span class="chip">Google Docs</span>
+            <span class="chip">MS Word</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE PROJECTS (FILTERABLE) -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>More Projects</h2>
+          <p>Additional analytics, enrichment, and automation builds.</p>
+        </div>
+        <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div id="more-projects-grid" class="grid-2">
+        <!-- Populated dynamically from /data/projects.json (featured: false) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Client Reviews</h2>
+          <p>Feedback from freelance engagements and data collaborations.</p>
+        </div>
+        <a class="btn small ghost" href="/leave-review">Leave a Review</a>
+      </div>
+
+      <div id="reviews-grid" class="grid-3">
+        <!-- Populated from Supabase in Step 6 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
   <section id="experience" class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Experience & Resume</h2>
-          <p>Professional Internship, Certifications, Education, and Accomplishments.</p>
+          <h2>Experience &amp; Education</h2>
+          <p>Production data work, internships, education, and milestones.</p>
         </div>
-        <span class="pill">Background & Skills</span>
+        <span class="pill">Background</span>
       </div>
 
-      <!-- Experience Section -->
-      <div class="experience-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">Power BI Intern</div>
-            <div class="exp-company">Cognifyz Technologies • Remote</div>
+      <div class="experience-stack">
+        <div class="experience-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Data Analyst Intern</div>
+              <div class="exp-company">Metablock Technologies LLP • Jaipur, India</div>
+            </div>
+            <span class="exp-date">June 2026 – August 2026</span>
           </div>
-          <span class="exp-date">June 2025 – July 2025</span>
+          <ul class="exp-list">
+            <li>Developed <b>Python</b> and <b>SQL</b>-based utilities to process, validate, and organize data collected from multiple sources.</li>
+            <li>Cleaned datasets by checking missing values, duplicates, formatting inconsistencies, and data quality issues.</li>
+            <li>Created reusable processing and reporting workflows to prepare structured datasets for analysis and business reporting.</li>
+          </ul>
         </div>
-        <ul class="exp-list">
-          <li>Created interactive dashboards and reports using <b>Power BI</b> and <b>DAX</b> to improve operational visibility for business teams.</li>
-          <li>Analyzed customer segments, historical sales patterns, and retention metrics to deliver data-driven strategic insights.</li>
-          <li>Demonstrated strong time management by delivering all analytics reporting deliverables ahead of scheduled sprint deadlines.</li>
-        </ul>
+
+        <div class="experience-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Power BI Intern</div>
+              <div class="exp-company">Cognifyz Technologies • Remote</div>
+            </div>
+            <span class="exp-date">June 2025 – July 2025</span>
+          </div>
+          <ul class="exp-list">
+            <li>Created interactive dashboards and reports using <b>Power BI</b> and <b>DAX</b> to improve operational visibility for business teams.</li>
+            <li>Analyzed customer segments, historical sales patterns, and retention metrics to deliver data-driven strategic insights.</li>
+            <li>Delivered all analytics reporting deliverables ahead of scheduled sprint deadlines.</li>
+          </ul>
+        </div>
       </div>
 
-      <!-- Education & Certifications Grid -->
       <div class="grid-2" style="margin-top:24px;">
-        <!-- Education -->
         <div class="card">
-          <h3 style="margin:0 0 14px;">🎓 Education</h3>
+          <h3 style="margin:0 0 14px;">Education</h3>
           <div style="margin-bottom:16px;">
             <strong>Vivekananda Global University</strong> — <i>Jaipur, India</i>
             <p style="margin:4px 0 0; color:var(--muted); font-size:14px;">Bachelor of Technology in Computer Science (Expected June 2027)</p>
           </div>
-          <div>
+          <div style="margin-bottom:16px;">
             <strong>Jamuna Christian Inter College</strong> — <i>Prayagraj, India</i>
-            <p style="margin:4px 0 0; color:var(--muted); font-size:14px;">Higher Secondary Education (June 2022)</p>
+            <p style="margin:4px 0 0; color:var(--muted); font-size:14px;">Higher Secondary Education (12th) (June 2022)</p>
+          </div>
+          <div>
+            <strong>Maa Tripur Sundari</strong> — <i>Prayagraj, India</i>
+            <p style="margin:4px 0 0; color:var(--muted); font-size:14px;">Secondary Education (10th) (April 2020)</p>
           </div>
         </div>
 
-        <!-- Accomplishments -->
         <div class="accomplishment-card">
-          <h3 style="margin:0 0 14px; color:var(--text);">🏆 Accomplishments</h3>
+          <h3 style="margin:0 0 14px; color:var(--text);">Highlights</h3>
           <ul class="accomplishment-list">
             <li class="accomplishment-item">
               <span class="accomplishment-icon">🥇</span>
               <div>
                 <strong style="color:var(--text);">1st Place Winner (2025)</strong>
-                <p style="margin:2px 0 0; color:var(--muted); font-size:13px;">Awarded 1st Place in the Brain Wars quiz competition demonstrating rapid problem-solving & logical reasoning.</p>
+                <p style="margin:2px 0 0; color:var(--muted); font-size:13px;">Awarded 1st Place in the Brain Wars quiz competition demonstrating rapid problem-solving &amp; logical reasoning.</p>
               </div>
             </li>
             <li class="accomplishment-item">
@@ -405,31 +422,55 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Certifications Grid -->
-      <div style="margin-top:28px;">
-        <h3 style="margin:0 0 12px;">📜 Professional Certifications</h3>
-        <div class="cert-grid">
-          <div class="cert-card">
-            <span class="cert-title">Business Analytics with Excel</span>
-            <span class="cert-issuer">Microsoft</span>
-            <span class="cert-date">April 2026</span>
-          </div>
-          <div class="cert-card">
-            <span class="cert-title">Introduction to Prompt Engineering</span>
-            <span class="cert-issuer">GitHub Copilot • Simplilearn</span>
-            <span class="cert-date">July 2025</span>
-          </div>
-          <div class="cert-card">
-            <span class="cert-title">Data Analytics with Python & Power BI</span>
-            <span class="cert-issuer">Regex Software Services</span>
-            <span class="cert-date">Feb 2025</span>
-          </div>
-          <div class="cert-card">
-            <span class="cert-title">Compare Stock Returns with Google Sheets</span>
-            <span class="cert-issuer">Coursera</span>
-            <span class="cert-date">April 2024</span>
-          </div>
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Certifications</h2>
+          <p>Verified credentials across analytics, cloud, and engineering.</p>
+        </div>
+        <div id="cert-filters" class="filter-bar" role="tablist" aria-label="Filter certifications">
+          <!-- Populated dynamically in Step 6 -->
+        </div>
+      </div>
+
+      <div id="certs-grid" class="cert-grid">
+        <!-- Populated from /data/certs.json in Step 6 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FREELANCE FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Freelance FAQ</h2>
+          <p>Common questions about working together.</p>
+        </div>
+        <span class="pill">Working Together</span>
+      </div>
+
+      <div class="grid-2 faq-grid">
+        <div class="card faq-item">
+          <h3>How do you structure pricing?</h3>
+          <p>Fixed-price milestones for well-defined dashboards, pipelines, or scrapers, and monthly retainers for ongoing data engineering or automation support.</p>
+        </div>
+        <div class="card faq-item">
+          <h3>What is a typical project timeline?</h3>
+          <p>Most Power BI dashboards and automation scripts ship in 1–2 weeks. End-to-end AWS or PySpark/Airflow pipelines typically take 2–4 weeks.</p>
+        </div>
+        <div class="card faq-item">
+          <h3>How do you handle data privacy &amp; NDAs?</h3>
+          <p>I gladly sign NDAs before accessing your environment, work with least-privilege IAM/database credentials, and never store client data outside your infrastructure.</p>
+        </div>
+        <div class="card faq-item">
+          <h3>What do I receive at handoff?</h3>
+          <p>Clean, commented source code in your Git repository, architecture &amp; setup documentation, and a recorded walkthrough so your team can run everything independently.</p>
         </div>
       </div>
     </div>
@@ -456,19 +497,19 @@
         </div>
 
         <div class="contact-cards">
+          <button type="button" class="contact-card" onclick="openBookingModal()" style="text-align:left; cursor:pointer; width:100%;">
+            <span class="contact-ic ic-cal" aria-hidden="true">📅</span>
+            <div>
+              <strong>Book a Free Call</strong>
+              <span>Schedule 30-min Google Meet</span>
+            </div>
+          </button>
+
           <a class="contact-card" href="mailto:amankesarwani0928@gmail.com">
             <span class="contact-ic ic-email" aria-hidden="true">✉️</span>
             <div>
               <strong>Email</strong>
               <span>amankesarwani0928@gmail.com</span>
-            </div>
-          </a>
-
-          <a class="contact-card" href="tel:+917652059102">
-            <span class="contact-ic ic-phone" aria-hidden="true">📞</span>
-            <div>
-              <strong>Phone</strong>
-              <span>+91 76520 59102</span>
             </div>
           </a>
 
@@ -484,7 +525,7 @@
             <span class="contact-ic ic-loc" aria-hidden="true">📍</span>
             <div>
               <strong>Location</strong>
-              <span>Ramnagariya, Jaipur, India</span>
+              <span>Jaipur, India · Remote</span>
             </div>
           </div>
         </div>
@@ -507,58 +548,73 @@
           <div class="proof-pill"><span class="check-icon">✓</span> Power BI & DAX Specialist</div>
           <div class="proof-pill"><span class="check-icon">✓</span> SQL (MySQL) Architecture</div>
           <div class="proof-pill"><span class="check-icon">✓</span> Python Data Analytics</div>
-          <div class="proof-pill"><span class="check-icon">✓</span> Full-Stack Web Development</div>
         </div>
       </aside>
 
       <!-- RIGHT: Form -->
       <div class="card contact-form-card">
         <div class="form-head">
-          <h3>Send Aman a message</h3>
-          <p class="muted">Have a project or opportunity? Send a message directly into my database.</p>
+          <h3>Start a Project</h3>
+          <p class="muted">Share your goals and timeline. You'll receive a response within 24 hours, or <a href="mailto:amankesarwani0928@gmail.com" style="color:var(--accent); text-decoration:underline;">email directly</a>.</p>
         </div>
 
-        <form class="contact-form" data-contact-form>
+        <form class="contact-form" data-contact-form novalidate>
+          <!-- Honeypot spam trap -->
+          <div class="honeypot-field" aria-hidden="true">
+            <label>
+              Website
+              <input type="text" name="website" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+
           <label>
             Your Name
-            <input required name="name" placeholder="Your name or company" />
+            <input required name="name" minlength="2" placeholder="Your name or company" />
           </label>
 
           <label>
             Your Email
-            <input required type="email" name="email" placeholder="you@example.com" />
+            <input required type="email" name="email" placeholder="you@company.com" />
           </label>
 
           <label>
-            Service Needed
+            Project Type
             <select name="service" required>
-              <option value="" selected disabled>Select a category</option>
-              <option>Power BI & Executive BI Dashboards</option>
-              <option>Exploratory Data Analysis (EDA) & Python</option>
-              <option>SQL Analytics & Database Architecture</option>
-              <option>Machine Learning & Predictive Modeling</option>
-              <option>Advanced Excel Modeling & Reporting</option>
-              <option>Data Storytelling & Executive Insights</option>
-              <option>Job / Internship Opportunity</option>
-              <option>Other</option>
+              <option value="" selected disabled>Select a service</option>
+              <option value="Data Analytics">Data Analytics</option>
+              <option value="Data Engineering">Data Engineering</option>
+              <option value="Excel and Power BI freelance dashboards and reports">Excel and Power BI freelance dashboards and reports</option>
+              <option value="Data cleaning and list building">Data cleaning and list building</option>
+              <option value="PPT designer">PPT designer</option>
+              <option value="Google Sheets and Excel automation (Apps Script, VBA)">Google Sheets and Excel automation (Apps Script, VBA)</option>
+              <option value="AI SEO and content">AI SEO and content</option>
+              <option value="Other">Other / Custom Engagement</option>
             </select>
           </label>
 
           <label>
-            Budget / Scope (optional)
-            <input name="budget" placeholder="e.g., Project scope or budget" />
+            Budget Range
+            <select name="budget">
+              <option value="" selected>Select budget range (optional)</option>
+              <option value="Under $500">Under $500</option>
+              <option value="$500 – $1,500">$500 – $1,500</option>
+              <option value="$1,500 – $5,000">$1,500 – $5,000</option>
+              <option value="$5,000+">$5,000+</option>
+              <option value="Ongoing Retainer">Ongoing Retainer</option>
+            </select>
           </label>
 
           <label class="full">
-            Message
-            <textarea required name="message" rows="6" placeholder="Describe your goal, project, or message…"></textarea>
+            Project Details
+            <textarea required name="message" rows="5" minlength="10" placeholder="Describe your data sources, workflow, or business goal…"></textarea>
           </label>
 
           <div class="form-actions">
-            <button class="btn primary" type="submit">Send Message</button>
+            <button class="btn primary" type="submit">Send Inquiry</button>
+            <button type="button" class="btn ghost" onclick="openBookingModal()">Book a Free Call</button>
           </div>
 
-          <p class="form-note" data-form-note></p>
+          <p class="form-note" data-form-note role="status" aria-live="polite"></p>
         </form>
 
         <div class="contact-faq">
@@ -567,50 +623,10 @@
             <span>Usually within a few hours (24 hours max).</span>
           </div>
           <div class="faq">
-            <strong>Are you available for internships or full-time roles?</strong>
-            <span>Yes — open to Data Analyst, Business Intelligence, and Developer roles.</span>
-          </div>
-          <div class="faq">
-            <strong>Can you build custom BI dashboards or web tools?</strong>
-            <span>Yes — Power BI, SQL databases, Python automation, and Flask applications.</span>
+            <strong>Can you build custom BI dashboards, pipelines, or automation?</strong>
+            <span>Yes — Power BI, AWS/PySpark ETL, SQL databases, Python scraping, and n8n workflows.</span>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DATABASE MESSAGES (AUTHENTICATED DASHBOARD) -->
-<section id="messages" class="section messages-section" style="display: none;">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Database Messages</h2>
-        <p id="messages-subtitle">Saved contact messages in SQLite Database.</p>
-      </div>
-      <button class="btn small primary" onclick="loadDatabaseMessages()">🔄 Refresh Messages</button>
-    </div>
-
-    <div class="card">
-      <div class="messages-table-wrapper">
-        <table class="messages-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Service</th>
-              <th>Budget</th>
-              <th>Message</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="messages-table-body">
-            <tr>
-              <td colspan="7" style="text-align: center; color: var(--muted);">Loading messages from SQLite database...</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </div>
@@ -619,10 +635,79 @@
 
 <footer class="footer">
   <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-    <span>© 2026 Aman Kesarwani. All rights reserved.</span>
-    <span>Aman Kesarwani Portfolio • Powered by Python Flask & SQLite</span>
+    <span>© 2026 Dataloom · Aman Kesarwani · Jaipur, India · Remote</span>
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      <a href="/assets/docs/cv.pdf" target="_blank" rel="noreferrer" style="color:var(--accent);">Resume (PDF)</a>
+      <span>From raw data to clear decisions.</span>
+    </div>
   </div>
 </footer>
+
+<!-- BOOK A FREE CALL MODAL (GOOGLE MEET) -->
+<div id="book-call-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" hidden>
+  <div class="lightbox-backdrop" onclick="closeBookingModal()"></div>
+  <div class="lightbox-content card" style="max-width:520px;">
+    <button type="button" class="lightbox-close btn small ghost" onclick="closeBookingModal()" aria-label="Close booking modal">✕</button>
+    <span class="pill" style="margin-bottom:8px;">Google Meet · 30 Min</span>
+    <h3 id="book-modal-title" style="margin:0 0 6px;">Schedule a Free Discovery Call</h3>
+    <p class="muted" style="margin:0 0 14px; font-size:14px;">Pick a date &amp; time (IST). We'll generate a Google Calendar + Google Meet invite for both of us.</p>
+
+    <form id="book-call-form" class="contact-form" novalidate>
+      <div class="honeypot-field" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <label>
+        Your Name *
+        <input required name="name" minlength="2" placeholder="Your name" />
+      </label>
+      <label>
+        Your Email *
+        <input required type="email" name="email" placeholder="you@company.com" />
+      </label>
+      <label>
+        Preferred Date *
+        <input required type="date" id="book-date" name="date" />
+      </label>
+      <label>
+        Time Slot (IST) *
+        <select required name="time">
+          <option value="10:00">10:00 AM IST</option>
+          <option value="12:00">12:00 PM IST</option>
+          <option value="15:00">03:00 PM IST</option>
+          <option value="17:00" selected>05:00 PM IST</option>
+          <option value="19:00">07:00 PM IST</option>
+        </select>
+      </label>
+      <label class="full">
+        Topic / Agenda (optional)
+        <input name="topic" placeholder="e.g., Power BI dashboard, AWS pipeline, Excel automation" />
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn primary">Schedule Call</button>
+      </div>
+      <p id="book-call-note" class="form-note" role="status" aria-live="polite"></p>
+      <div id="book-call-gcal" class="full" style="display:none;">
+        <a id="book-gcal-link" class="btn primary full-width" href="#" target="_blank" rel="noreferrer">Add to Google Calendar (with Google Meet) ↗</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CERTIFICATE LIGHTBOX -->
+<div id="cert-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+  <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
+  <div class="lightbox-content card">
+    <button type="button" class="lightbox-close btn small ghost" onclick="closeLightbox()" aria-label="Close certificate preview">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-meta">
+      <div>
+        <h3 id="lightbox-title" style="margin:0 0 4px;"></h3>
+        <p id="lightbox-sub" class="muted" style="margin:0; font-size:14px;"></p>
+      </div>
+      <a id="lightbox-link" class="btn small primary" href="#" target="_blank" rel="noreferrer" style="display:none;">Verify Credential ↗</a>
+    </div>
+  </div>
+</div>
 
 <script src="assets/main.js"></script>
 </body>

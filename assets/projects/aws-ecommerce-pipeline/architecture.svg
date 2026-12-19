@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="AWS E-Commerce Data Pipeline Architecture Placeholder">
+  <rect width="800" height="360" rx="16" fill="#0f172a"/>
+  <rect x="16" y="16" width="768" height="328" rx="12" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="40" y="52" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#38bdf8">PLACEHOLDER ARCHITECTURE DIAGRAM · REPLACE WITH REAL SCREENSHOT</text>
+  <g font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+    <rect x="48" y="135" width="130" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="113" y="168" fill="#f8fafc">S3 Raw Zone</text>
+    <text x="113" y="188" font-size="11" fill="#94a3b8">JSON / CSV</text>
+
+    <path d="M178 171 H218" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="218" y="135" width="130" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="283" y="168" fill="#f8fafc">AWS Lambda</text>
+    <text x="283" y="188" font-size="11" fill="#94a3b8">Event Trigger</text>
+
+    <path d="M348 171 H388" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="388" y="135" width="130" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="453" y="168" fill="#f8fafc">AWS Glue</text>
+    <text x="453" y="188" font-size="11" fill="#94a3b8">ETL → Parquet</text>
+
+    <path d="M518 171 H558" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="558" y="135" width="194" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="655" y="168" fill="#f8fafc">Athena + QuickSight</text>
+    <text x="655" y="188" font-size="11" fill="#94a3b8">SQL &amp; BI Dashboards</text>
+  </g>
+</svg>

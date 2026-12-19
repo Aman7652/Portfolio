@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Dataloom — From raw data to clear decisions.">
+  <rect width="1200" height="630" fill="#111214"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#181a1d" stroke="#2a2d33" stroke-width="2"/>
+
+  <!-- Dataloom Mark -->
+  <g transform="translate(96, 120) scale(2.2)">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="#181a1d" stroke="#2a2d33" stroke-width="2"/>
+    <path d="M18 18 V46" stroke="#f3f4f6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18 18 H32 C42 18 48 24 48 32 C48 40 42 46 32 46 H18" fill="none" stroke="#f3f4f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 32 H26 L33 25 L41 39 L52 32" fill="none" stroke="#7fa1c3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="18" cy="18" r="3.5" fill="#7fa1c3"/>
+    <circle cx="18" cy="46" r="3.5" fill="#7fa1c3"/>
+    <circle cx="48" cy="32" r="3.5" fill="#7fa1c3"/>
+  </g>
+
+  <text x="275" y="182" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" fill="#f3f4f6" letter-spacing="-1">Dataloom</text>
+  <text x="275" y="232" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="28" font-weight="500" fill="#7fa1c3">From raw data to clear decisions.</text>
+
+  <text x="96" y="360" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#f3f4f6">I design data pipelines, dashboards and</text>
+  <text x="96" y="412" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#f3f4f6">automation that your business can run on.</text>
+
+  <text x="96" y="510" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" fill="#b0b5bd">Aman Kesarwani · Jaipur, India · Remote · SQL · Python · Power BI · AWS</text>
+</svg>

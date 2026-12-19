@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="Real-Time Flight Tracking Pipeline Architecture Placeholder">
+  <rect width="800" height="360" rx="16" fill="#0f172a"/>
+  <rect x="16" y="16" width="768" height="328" rx="12" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="40" y="52" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#38bdf8">PLACEHOLDER ARCHITECTURE DIAGRAM · REPLACE WITH REAL SCREENSHOT</text>
+  <g font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+    <rect x="48" y="135" width="130" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="113" y="168" fill="#f8fafc">OpenSky API</text>
+    <text x="113" y="188" font-size="11" fill="#94a3b8">Live Telemetry</text>
+
+    <path d="M178 171 H218" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="218" y="135" width="130" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="283" y="168" fill="#f8fafc">Apache Kafka</text>
+    <text x="283" y="188" font-size="11" fill="#94a3b8">Event Stream</text>
+
+    <path d="M348 171 H388" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="388" y="135" width="140" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="458" y="168" fill="#f8fafc">PySpark</text>
+    <text x="458" y="188" font-size="11" fill="#94a3b8">Structured Stream</text>
+
+    <path d="M528 171 H568" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="568" y="135" width="184" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="660" y="168" fill="#f8fafc">Airflow + Postgres</text>
+    <text x="660" y="188" font-size="11" fill="#94a3b8">Orchestrated Warehouse</text>
+  </g>
+</svg>

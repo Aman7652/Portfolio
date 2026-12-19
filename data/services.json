@@ -1,0 +1,93 @@
+[
+  {
+    "id": "Data Analytics",
+    "title": "Data Analytics",
+    "badge": "BI & Reporting",
+    "summary": "Turn fragmented spreadsheets and raw database tables into executive dashboards and automated reporting.",
+    "deliverables": [
+      "Power BI & DAX executive dashboards",
+      "Exploratory Data Analysis (EDA) & KPI reporting",
+      "SQL query optimization & data modeling",
+      "Actionable business insights & trend analysis"
+    ],
+    "timeline": "1–2 weeks"
+  },
+  {
+    "id": "Data Engineering",
+    "title": "Data Engineering",
+    "badge": "Pipelines & Cloud",
+    "summary": "Reliable, scalable ETL/ELT pipelines and streaming architectures that keep your warehouse clean and fresh.",
+    "deliverables": [
+      "End-to-end ETL / ELT pipelines",
+      "AWS (S3, Lambda, Glue, Athena, QuickSight)",
+      "PySpark batch jobs, Kafka & Airflow orchestration",
+      "Data cleaning & validation at scale"
+    ],
+    "timeline": "2–4 weeks"
+  },
+  {
+    "id": "Excel and Power BI freelance dashboards and reports",
+    "title": "Excel and Power BI freelance dashboards and reports",
+    "badge": "Dashboards",
+    "summary": "Interactive KPI dashboards, financial trackers, and automated management reports built in Excel and Power BI.",
+    "deliverables": [
+      "Custom Power BI & DAX executive reports",
+      "Dynamic Excel dashboards with Pivot Tables & Power Query",
+      "Automated weekly/monthly KPI scorecards",
+      "Clean data models ready for self-serve filtering"
+    ],
+    "timeline": "1–2 weeks"
+  },
+  {
+    "id": "Data cleaning and list building",
+    "title": "Data cleaning and list building",
+    "badge": "Data Ops",
+    "summary": "Clean, deduplicated, and enriched B2B datasets and CRM-ready prospect lists built with precision.",
+    "deliverables": [
+      "Spreadsheet & database deduplication and formatting",
+      "Targeted B2B contact & company list building",
+      "Email & domain verification at scale",
+      "Structured CSV / Excel / CRM-ready exports"
+    ],
+    "timeline": "3–7 days"
+  },
+  {
+    "id": "PPT designer",
+    "title": "PPT designer",
+    "badge": "Presentations",
+    "summary": "Executive pitch decks, data-driven board presentations, and clean visual slides in PowerPoint and Google Slides.",
+    "deliverables": [
+      "Investor pitch decks & business proposals",
+      "Data storytelling slides with custom charts & tables",
+      "Master slide templates in PowerPoint & Google Presentation",
+      "Deck redesigns for clarity and visual polish"
+    ],
+    "timeline": "3–5 days"
+  },
+  {
+    "id": "Google Sheets and Excel automation (Apps Script, VBA)",
+    "title": "Google Sheets and Excel automation (Apps Script, VBA)",
+    "badge": "Spreadsheet Automation",
+    "summary": "Eliminate repetitive spreadsheet work with custom Google Apps Script triggers, Excel VBA macros, and automated workflows.",
+    "deliverables": [
+      "Custom Google Apps Script & Excel VBA macros",
+      "Automated email reports, PDF exports & form sync",
+      "Cross-sheet data consolidation & validation",
+      "One-click buttons and scheduled triggers"
+    ],
+    "timeline": "3–10 days"
+  },
+  {
+    "id": "AI SEO and content",
+    "title": "AI SEO and content",
+    "badge": "SEO & Content",
+    "summary": "Search-optimized articles, landing page copy, and AI-assisted content workflows designed to rank and convert.",
+    "deliverables": [
+      "Keyword-researched, SEO-structured blog & web content",
+      "AI-assisted content pipelines with human editing",
+      "Technical & data-focused product/service copy",
+      "Meta tags, headings & on-page SEO optimization"
+    ],
+    "timeline": "3–7 days"
+  }
+]

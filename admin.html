@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Dataloom CMS Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/favicon.svg" />
+  <link rel="stylesheet" href="/assets/main.css" />
+  <style>
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .admin-row { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .admin-row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .preview-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .preview-chip { position: relative; border: 1px solid var(--border); border-radius: 8px; padding: 6px; background: var(--panel-2); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+    .preview-chip img { width: 56px; height: 38px; object-fit: cover; border-radius: 4px; }
+    .upload-box { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="/" aria-label="Dataloom Home">
+        <img class="brand-logo" src="/assets/logo/dataloom-mark-dark.svg" alt="Dataloom logo" width="40" height="40" />
+        <div class="brand-title">
+          <strong>Dataloom CMS</strong>
+          <span>Content Management</span>
+        </div>
+      </a>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="/" class="btn small ghost" target="_blank">View Live Site ↗</a>
+        <a href="/leave-review" class="btn small ghost" target="_blank">Review Form ↗</a>
+        <button id="admin-logout-btn" class="btn small ghost" style="display:none;" onclick="adminLogout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width:1040px;">
+      <!-- LOGIN VIEW -->
+      <div id="admin-login-card" class="card" style="max-width:420px; margin:40px auto;">
+        <h1 style="margin:0 0 8px; font-size:22px;">Admin Sign In</h1>
+        <p class="muted" style="margin:0 0 16px; font-size:14px;">Sign in with your Supabase Auth email and password.</p>
+        <form id="admin-login-form" class="contact-form" style="grid-template-columns:1fr;">
+          <label>
+            Email
+            <input type="email" id="admin-email" required autocomplete="username" placeholder="amankesarwani0928@gmail.com" />
+          </label>
+          <label>
+            Password
+            <input type="password" id="admin-password" required autocomplete="current-password" />
+          </label>
+          <button type="submit" class="btn primary">Sign In</button>
+          <p id="admin-login-note" class="form-note" role="status"></p>
+        </form>
+      </div>
+
+      <!-- CMS DASHBOARD VIEW -->
+      <div id="admin-dashboard" style="display:none;">
+        <div class="admin-tabs" role="tablist" aria-label="Content sections">
+          <button type="button" class="filter-btn active" data-tab="projects" onclick="switchTab('projects')">Projects</button>
+          <button type="button" class="filter-btn" data-tab="certificates" onclick="switchTab('certificates')">Certificates</button>
+          <button type="button" class="filter-btn" data-tab="services" onclick="switchTab('services')">Services</button>
+          <button type="button" class="filter-btn" data-tab="reviews" onclick="switchTab('reviews')">Reviews</button>
+        </div>
+
+        <!-- ADD / EDIT FORM -->
+        <div class="card" style="margin-bottom:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 id="form-heading" style="margin:0; font-size:18px;">Add Project</h2>
+            <button id="cancel-edit-btn" type="button" class="btn small ghost" style="display:none;" onclick="resetEditor()">Cancel Edit</button>
+          </div>
+          <form id="cms-form" class="contact-form"></form>
+          <p id="cms-form-note" class="form-note" role="status" style="margin-top:10px;"></p>
+        </div>
+
+        <!-- ITEMS LIST -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 id="list-heading" style="margin:0; font-size:18px;">Projects</h2>
+            <button type="button" class="btn small ghost" onclick="loadCurrentTab()">Refresh</button>
+          </div>
+          <div id="cms-items-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let activeTab = 'projects';
+    let currentItems = [];
+    let editingId = null;
+    let draftImages = [];
+    let draftFiles = [];
+    let draftSingleImage = '';
+
+    const TAB_LABELS = {
+      projects: 'Project',
+      certificates: 'Certificate',
+      writing: 'Writing Sample',
+      services: 'Service',
+      reviews: 'Review',
+    };
+
+    async function checkAuth() {
+      const res = await fetch('/api/admin/me');
+      const data = await res.json();
+      toggleDashboard(Boolean(data.authenticated));
+    }
+
+    function toggleDashboard(isAuth) {
+      document.getElementById('admin-login-card').style.display = isAuth ? 'none' : 'block';
+      document.getElementById('admin-dashboard').style.display = isAuth ? 'block' : 'none';
+      document.getElementById('admin-logout-btn').style.display = isAuth ? 'inline-flex' : 'none';
+      if (isAuth) switchTab(activeTab);
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const note = document.getElementById('admin-login-note');
+      note.textContent = 'Signing in...';
+      note.className = 'form-note pending';
+
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        note.textContent = '';
+        toggleDashboard(true);
+      } else {
+        note.textContent = data.error || 'Login failed.';
+        note.className = 'form-note error';
+      }
+    });
+
+    async function adminLogout() {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      toggleDashboard(false);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.admin-tabs .filter-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      resetEditor();
+      loadCurrentTab();
+    }
+
+    function resetEditor() {
+      editingId = null;
+      draftImages = [];
+      draftFiles = [];
+      draftSingleImage = '';
+      document.getElementById('form-heading').textContent = `Add ${TAB_LABELS[activeTab]}`;
+      document.getElementById('list-heading').textContent = `${TAB_LABELS[activeTab]}s`;
+      document.getElementById('cancel-edit-btn').style.display = 'none';
+      document.getElementById('cms-form-note').textContent = '';
+      renderForm();
+    }
+
+    function renderForm(item = null) {
+      const form = document.getElementById('cms-form');
+      const v = (k, fallback = '') => (item && item[k] !== undefined && item[k] !== null ? item[k] : fallback);
+
+      if (activeTab === 'projects') {
+        draftImages = Array.isArray(v('images')) ? [...v('images')] : [];
+        draftFiles = Array.isArray(v('files')) ? [...v('files')] : [];
+        form.innerHTML = `
+          <label>Slug (unique ID) * <input required name="slug" value="${esc(v('slug'))}" placeholder="aws-ecommerce-pipeline" /></label>
+          <label>Title * <input required name="title" value="${esc(v('title'))}" /></label>
+          <label>Category <select name="category">
+            <option ${v('category')==='Data Engineering'?'selected':''}>Data Engineering</option>
+            <option ${v('category')==='Data Analytics'?'selected':''}>Data Analytics</option>
+            <option ${v('category')==='Automation'?'selected':''}>Automation</option>
+          </select></label>
+          <label>Date (YYYY-MM) <input name="date" value="${esc(v('date'))}" placeholder="2026-04" /></label>
+          <label class="full">Summary * <textarea required name="summary" rows="2">${esc(v('summary'))}</textarea></label>
+          <label class="full">Problem <textarea name="problem" rows="2">${esc(v('problem'))}</textarea></label>
+          <label class="full">Approach <textarea name="approach" rows="2">${esc(v('approach'))}</textarea></label>
+          <label class="full">Result <textarea name="result" rows="2">${esc(v('result'))}</textarea></label>
+          <label class="full">Tech Stack (comma-separated) <input name="stack" value="${esc((v('stack', [])).join(', '))}" placeholder="AWS S3, Lambda, Glue, Athena" /></label>
+          <label>GitHub URL <input type="url" name="github" value="${esc(v('github'))}" /></label>
+          <label>Live URL <input type="url" name="live_url" value="${esc(v('live_url'))}" /></label>
+          <label>Power BI Embed URL <input type="url" name="power_bi_embed_url" value="${esc(v('power_bi_embed_url'))}" /></label>
+          <label>Video URL <input type="url" name="video_url" value="${esc(v('video_url'))}" /></label>
+          <div class="full">
+            <strong>Screenshots / Diagrams (uploaded to Supabase Storage)</strong>
+            <div class="upload-box">
+              <input type="file" id="upload-proj-img" accept=".png,.jpg,.jpeg,.webp,.svg" />
+              <button type="button" class="btn small ghost" onclick="uploadProjectMedia('image')">Upload Image</button>
+            </div>
+            <div id="proj-img-previews" class="preview-strip"></div>
+          </div>
+          <div class="full">
+            <strong>Project Files (.xlsx, .csv, .pbix, .pdf, .sql)</strong>
+            <div class="upload-box">
+              <input type="text" id="upload-file-title" placeholder="File label (e.g., Sales Workbook)" style="max-width:220px;" />
+              <input type="file" id="upload-proj-file" accept=".xlsx,.csv,.pbix,.pdf,.sql" />
+              <button type="button" class="btn small ghost" onclick="uploadProjectMedia('project_file')">Upload File</button>
+            </div>
+            <div id="proj-file-previews" class="preview-strip"></div>
+          </div>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" name="featured" ${v('featured') ? 'checked' : ''} style="width:auto;" /> Featured Case Study</label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" name="published" ${v('published', true) ? 'checked' : ''} style="width:auto;" /> Published</label>
+          <div class="form-actions"><button type="submit" class="btn primary small">${editingId ? 'Save Changes' : 'Create Project'}</button></div>
+        `;
+        renderProjectPreviews();
+      } else if (activeTab === 'certificates') {
+        draftSingleImage = v('image_url', '');
+        form.innerHTML = `
+          <label>Title * <input required name="title" value="${esc(v('title'))}" /></label>
+          <label>Issuer * <input required name="issuer" value="${esc(v('issuer'))}" /></label>
+          <label>Date (YYYY-MM) * <input required name="date" value="${esc(v('date'))}" placeholder="2026-04" /></label>
+          <label>Category <input name="category" value="${esc(v('category', 'Analytics & BI'))}" /></label>
+          <label class="full">Credential URL <input type="url" name="credential_url" value="${esc(v('credential_url'))}" /></label>
+          <div class="full">
+            <strong>Certificate Image (PNG, JPG, WEBP, SVG)</strong>
+            <div class="upload-box">
+              <input type="file" id="upload-cert-img" accept=".png,.jpg,.jpeg,.webp,.svg" />
+              <button type="button" class="btn small ghost" onclick="uploadCertImage()">Upload Image</button>
+            </div>
+            <div id="cert-img-preview" class="preview-strip"></div>
+          </div>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" name="featured" ${v('featured') ? 'checked' : ''} style="width:auto;" /> Featured</label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" name="published" ${v('published', true) ? 'checked' : ''} style="width:auto;" /> Published</label>
+          <div class="form-actions"><button type="submit" class="btn primary small">${editingId ? 'Save Changes' : 'Add Certificate'}</button></div>
+        `;
+        renderCertPreview();
+      } else if (activeTab === 'services') {
+        form.innerHTML = `
+          <label>Slug (matches Contact dropdown) * <input required name="slug" value="${esc(v('slug'))}" placeholder="Data Analytics" /></label>
+          <label>Title * <input required name="title" value="${esc(v('title'))}" /></label>
+          <label>Badge <input name="badge" value="${esc(v('badge'))}" placeholder="BI & Reporting" /></label>
+          <label>Timeline <input name="timeline" value="${esc(v('timeline'))}" placeholder="1–2 weeks" /></label>
+          <label class="full">Summary * <textarea required name="summary" rows="2">${esc(v('summary'))}</textarea></label>
+          <label class="full">Deliverables (one per line) <textarea name="deliverables" rows="4">${esc((v('deliverables', [])).join('\n'))}</textarea></label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" name="published" ${v('published', true) ? 'checked' : ''} style="width:auto;" /> Published</label>
+          <div class="form-actions"><button type="submit" class="btn primary small">${editingId ? 'Save Changes' : 'Add Service'}</button></div>
+        `;
+      } else if (activeTab === 'reviews') {
+        form.innerHTML = `
+          <label>Client Name * <input required name="name" value="${esc(v('name'))}" /></label>
+          <label>Company / Role <input name="company" value="${esc(v('company'))}" /></label>
+          <label>Project <input name="project" value="${esc(v('project'))}" /></label>
+          <label>Rating (1–5) <select name="rating">${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(v('rating',5))===n?'selected':''}>${n} ★</option>`).join('')}</select></label>
+          <label class="full">Photo URL <input type="url" name="photo_url" value="${esc(v('photo_url'))}" /></label>
+          <label class="full">Review Text * <textarea required name="text" rows="3">${esc(v('text'))}</textarea></label>
+          <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" name="approved" ${v('approved', true) ? 'checked' : ''} style="width:auto;" /> Approved (Public)</label>
+          <div class="form-actions"><button type="submit" class="btn primary small">${editingId ? 'Save Changes' : 'Add Review'}</button></div>
+        `;
+      }
+    }
+
+    function renderProjectPreviews() {
+      const imgWrap = document.getElementById('proj-img-previews');
+      if (imgWrap) {
+        imgWrap.innerHTML = draftImages.map((url, idx) => `
+          <div class="preview-chip">
+            <img src="${esc(url)}" alt="preview" />
+            <button type="button" class="btn small ghost" onclick="draftImages.splice(${idx},1);renderProjectPreviews()">✕</button>
+          </div>
+        `).join('');
+      }
+      const fileWrap = document.getElementById('proj-file-previews');
+      if (fileWrap) {
+        fileWrap.innerHTML = draftFiles.map((f, idx) => `
+          <div class="preview-chip">
+            <span>${esc(f.title)} (${esc(f.type)} · ${esc(f.size)})</span>
+            <button type="button" class="btn small ghost" onclick="draftFiles.splice(${idx},1);renderProjectPreviews()">✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderCertPreview() {
+      const wrap = document.getElementById('cert-img-preview');
+      if (!wrap) return;
+      wrap.innerHTML = draftSingleImage
+        ? `<div class="preview-chip"><img src="${esc(draftSingleImage)}" alt="cert" /><button type="button" class="btn small ghost" onclick="draftSingleImage='';renderCertPreview()">✕</button></div>`
+        : '';
+    }
+
+    async function uploadFileToStorage(fileInput, kind, folder) {
+      const file = fileInput.files[0];
+      if (!file) return alert('Choose a file first.');
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('kind', kind);
+      fd.append('folder', folder);
+      const note = document.getElementById('cms-form-note');
+      note.textContent = 'Uploading to Supabase Storage...';
+      note.className = 'form-note pending';
+
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        note.textContent = data.error || 'Upload failed.';
+        note.className = 'form-note error';
+        return null;
+      }
+      note.textContent = 'Upload complete.';
+      note.className = 'form-note success';
+      fileInput.value = '';
+      return data;
+    }
+
+    async function uploadProjectMedia(kind) {
+      const slug = (document.querySelector('#cms-form input[name="slug"]').value || 'project').trim();
+      if (kind === 'image') {
+        const res = await uploadFileToStorage(document.getElementById('upload-proj-img'), 'image', `projects/${slug}`);
+        if (res) {
+          draftImages.push(res.url);
+          renderProjectPreviews();
+        }
+      } else {
+        const titleInput = document.getElementById('upload-file-title');
+        const res = await uploadFileToStorage(document.getElementById('upload-proj-file'), 'project_file', `projects/${slug}`);
+        if (res) {
+          draftFiles.push({ title: titleInput.value.trim() || res.filename, type: res.type, path: res.url, size: res.size });
+          titleInput.value = '';
+          renderProjectPreviews();
+        }
+      }
+    }
+
+    async function uploadCertImage() {
+      const res = await uploadFileToStorage(document.getElementById('upload-cert-img'), 'image', 'certificates');
+      if (res) {
+        draftSingleImage = res.url;
+        renderCertPreview();
+      }
+    }
+
+    document.getElementById('cms-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+      const note = document.getElementById('cms-form-note');
+
+      if (activeTab === 'projects') {
+        payload.stack = String(payload.stack || '').split(',').map((s) => s.trim()).filter(Boolean);
+        payload.images = draftImages;
+        payload.files = draftFiles;
+        payload.featured = Boolean(e.target.querySelector('input[name="featured"]').checked);
+        payload.published = Boolean(e.target.querySelector('input[name="published"]').checked);
+      } else if (activeTab === 'certificates') {
+        payload.image_url = draftSingleImage;
+        payload.featured = Boolean(e.target.querySelector('input[name="featured"]').checked);
+        payload.published = Boolean(e.target.querySelector('input[name="published"]').checked);
+      } else if (activeTab === 'services') {
+        payload.deliverables = String(payload.deliverables || '').split('\n').map((s) => s.trim()).filter(Boolean);
+        payload.published = Boolean(e.target.querySelector('input[name="published"]').checked);
+      } else if (activeTab === 'reviews') {
+        payload.rating = Number(payload.rating || 5);
+        payload.approved = Boolean(e.target.querySelector('input[name="approved"]').checked);
+      }
+
+      const url = editingId ? `/api/admin/items/${activeTab}/${editingId}` : `/api/admin/items/${activeTab}`;
+      const method = editingId ? 'PUT' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        resetEditor();
+        loadCurrentTab();
+        document.getElementById('cms-form-note').textContent = 'Saved to Supabase!';
+        document.getElementById('cms-form-note').className = 'form-note success';
+      } else {
+        note.textContent = data.error || 'Failed to save.';
+        note.className = 'form-note error';
+      }
+    });
+
+    async function loadCurrentTab() {
+      const list = document.getElementById('cms-items-list');
+      list.innerHTML = '<p class="muted">Loading...</p>';
+      const res = await fetch(`/api/admin/items/${activeTab}`);
+      const data = await res.json();
+      currentItems = data.items || [];
+      if (!currentItems.length) {
+        list.innerHTML = '<p class="muted">No items yet.</p>';
+        return;
+      }
+
+      const pubField = activeTab === 'reviews' ? 'approved' : 'published';
+      list.innerHTML = currentItems.map((item, idx) => {
+        const title = item.title || item.name;
+        const sub = item.category || item.issuer || item.platform || item.company || item.timeline || '';
+        const isPub = Boolean(item[pubField]);
+        return `
+          <div class="admin-row">
+            <div>
+              <strong>${esc(title)}</strong>
+              ${sub ? `<span class="muted"> · ${esc(sub)}</span>` : ''}
+              <span class="pill" style="margin-left:8px;">${isPub ? (activeTab === 'reviews' ? 'Approved' : 'Published') : 'Draft'}</span>
+            </div>
+            <div class="admin-row-actions">
+              <button type="button" class="btn small ghost" onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="btn small ghost" onclick="moveItem(${idx}, 1)" ${idx === currentItems.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="btn small ghost" onclick="togglePublish(${item.id}, ${!isPub})">${isPub ? 'Unpublish' : 'Publish'}</button>
+              <button type="button" class="btn small ghost" onclick="startEdit(${item.id})">Edit</button>
+              <button type="button" class="btn small ghost" style="color:#f87171;" onclick="deleteItem(${item.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startEdit(id) {
+      const item = currentItems.find((i) => i.id === id);
+      if (!item) return;
+      editingId = id;
+      document.getElementById('form-heading').textContent = `Edit ${TAB_LABELS[activeTab]}`;
+      document.getElementById('cancel-edit-btn').style.display = 'inline-flex';
+      renderForm(item);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function togglePublish(id, nextState) {
+      const pubField = activeTab === 'reviews' ? 'approved' : 'published';
+      await fetch(`/api/admin/items/${activeTab}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [pubField]: nextState }),
+      });
+      loadCurrentTab();
+    }
+
+    async function moveItem(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= currentItems.length) return;
+      const reordered = [...currentItems];
+      const [moved] = reordered.splice(idx, 1);
+      reordered.splice(target, 0, moved);
+      await fetch(`/api/admin/items/${activeTab}/reorder`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(reordered.map((item, i) => ({ id: item.id, sort_order: i }))),
+      });
+      loadCurrentTab();
+    }
+
+    async function deleteItem(id) {
+      if (!confirm('Delete this item permanently?')) return;
+      await fetch(`/api/admin/items/${activeTab}/${id}`, { method: 'DELETE' });
+      loadCurrentTab();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>

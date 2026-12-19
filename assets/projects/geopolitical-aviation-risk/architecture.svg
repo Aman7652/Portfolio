@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="Geopolitical Aviation Risk System Architecture Placeholder">
+  <rect width="800" height="360" rx="16" fill="#0f172a"/>
+  <rect x="16" y="16" width="768" height="328" rx="12" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="40" y="52" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#38bdf8">PLACEHOLDER ARCHITECTURE DIAGRAM · REPLACE WITH REAL SCREENSHOT</text>
+  <g font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+    <rect x="48" y="135" width="150" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="123" y="168" fill="#f8fafc">7+ Data Sources</text>
+    <text x="123" y="188" font-size="11" fill="#94a3b8">Routes, Fuel, Events</text>
+
+    <path d="M198 171 H248" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="248" y="135" width="150" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="323" y="168" fill="#f8fafc">Python Ingestion</text>
+    <text x="323" y="188" font-size="11" fill="#94a3b8">Clean &amp; Normalize</text>
+
+    <path d="M398 171 H448" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="448" y="135" width="140" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="518" y="168" fill="#f8fafc">MySQL Schema</text>
+    <text x="518" y="188" font-size="11" fill="#94a3b8">CTEs &amp; Window Fns</text>
+
+    <path d="M588 171 H628" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="628" y="135" width="124" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="690" y="168" fill="#f8fafc">Risk KPIs</text>
+    <text x="690" y="188" font-size="11" fill="#94a3b8">Cost Benchmarks</text>
+  </g>
+</svg>

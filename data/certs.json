@@ -1,0 +1,83 @@
+[
+  {
+    "title": "Data Analyst Internship Completion Certificate",
+    "issuer": "MetaBlock Technologies LLP",
+    "date": "2026-08",
+    "category": "Internships",
+    "image": "/assets/certificates/metablock-internship.webp",
+    "credentialUrl": "",
+    "featured": true
+  },
+  {
+    "title": "Business Analytics with Excel",
+    "issuer": "Microsoft · Simplilearn",
+    "date": "2026-04",
+    "category": "Analytics & BI",
+    "image": "/assets/certificates/business-analytics-excel.webp",
+    "credentialUrl": "",
+    "featured": true
+  },
+  {
+    "title": "Power BI Internship Completion Certificate",
+    "issuer": "Cognifyz Technologies",
+    "date": "2025-07",
+    "category": "Internships",
+    "image": "/assets/certificates/cognifyz-powerbi-internship.webp",
+    "credentialUrl": "",
+    "featured": true
+  },
+  {
+    "title": "Introduction to Prompt Engineering with GitHub Copilot",
+    "issuer": "Simplilearn SkillUP",
+    "date": "2025-07",
+    "category": "AI & Automation",
+    "image": "/assets/certificates/prompt-engineering-copilot.webp",
+    "credentialUrl": "",
+    "featured": true
+  },
+  {
+    "title": "TechSprint-48 Hackathon (Grafest 2025)",
+    "issuer": "Graphic Era University",
+    "date": "2025-05",
+    "category": "Competitions",
+    "image": "/assets/certificates/grafest-hackathon-2025.webp",
+    "credentialUrl": "",
+    "featured": false
+  },
+  {
+    "title": "BrainWars 2025",
+    "issuer": "Sunstone",
+    "date": "2025-03",
+    "category": "Competitions",
+    "image": "/assets/certificates/brainwars-2025.webp",
+    "credentialUrl": "",
+    "featured": false
+  },
+  {
+    "title": "Data Analytics with Python & Power BI",
+    "issuer": "Regex Software Services",
+    "date": "2025-02",
+    "category": "Analytics & BI",
+    "image": "/assets/certificates/data-analytics-python-powerbi.webp",
+    "credentialUrl": "",
+    "featured": true
+  },
+  {
+    "title": "Code Red 4.0 Triathlon Hackathon",
+    "issuer": "ACIC-VGU Foundation",
+    "date": "2024-10",
+    "category": "Competitions",
+    "image": "/assets/certificates/code-red-4-hackathon.webp",
+    "credentialUrl": "",
+    "featured": false
+  },
+  {
+    "title": "Compare Stock Returns with Google Sheets",
+    "issuer": "Coursera",
+    "date": "2024-04",
+    "category": "Analytics & BI",
+    "image": "/assets/certificates/stock-returns-google-sheets.webp",
+    "credentialUrl": "https://coursera.org/verify/69HWS2W8UC33",
+    "featured": false
+  }
+]

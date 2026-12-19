@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leave a Review | Dataloom</title>
+  <meta name="description" content="Share your feedback on working with Aman Kesarwani (Dataloom)." />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/favicon.svg" />
+  <link rel="stylesheet" href="/assets/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="/" aria-label="Dataloom Home">
+        <img class="brand-logo" src="/assets/logo/dataloom-mark-dark.svg" alt="Dataloom logo" width="40" height="40" />
+        <div class="brand-title">
+          <strong>Dataloom</strong>
+          <span>From raw data to clear decisions.</span>
+        </div>
+      </a>
+      <a href="/" class="btn small ghost">← Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width:640px;">
+      <div class="card">
+        <span class="pill" style="margin-bottom:10px;">Client Feedback</span>
+        <h1 style="margin:0 0 8px; font-size:28px;">Leave a Review</h1>
+        <p class="muted" style="margin:0 0 20px;">Thank you for working with me! Your review helps other teams evaluate Dataloom.</p>
+
+        <form id="leave-review-form" class="contact-form" novalidate>
+          <div class="honeypot-field" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <label>
+            Your Name *
+            <input required name="name" minlength="2" placeholder="e.g., Priya Sharma" />
+          </label>
+
+          <label>
+            Role / Company
+            <input name="company" placeholder="e.g., Head of Ops, Acme Retail" />
+          </label>
+
+          <label>
+            Project / Service
+            <input name="project" placeholder="e.g., Power BI Dashboard / AWS ETL" />
+          </label>
+
+          <label>
+            Rating *
+            <select name="rating" required>
+              <option value="5" selected>5 ★ — Excellent</option>
+              <option value="4">4 ★ — Very Good</option>
+              <option value="3">3 ★ — Good</option>
+              <option value="2">2 ★ — Fair</option>
+              <option value="1">1 ★ — Poor</option>
+            </select>
+          </label>
+
+          <label class="full">
+            Photo URL (optional)
+            <input type="url" name="photo_url" placeholder="https://..." />
+          </label>
+
+          <label class="full">
+            Your Review *
+            <textarea required name="text" rows="5" minlength="10" placeholder="What problem did we solve, and how was the experience?"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Submit Review</button>
+          </div>
+          <p id="review-form-note" class="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('leave-review-form');
+    const note = document.getElementById('review-form-note');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+      note.textContent = 'Submitting review...';
+      note.className = 'form-note pending';
+      try {
+        const res = await fetch('/api/reviews', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          note.textContent = data.message;
+          note.className = 'form-note success';
+          form.reset();
+        } else {
+          note.textContent = data.error || 'Could not submit review.';
+          note.className = 'form-note error';
+        }
+      } catch {
+        note.textContent = 'Network error. Please try again.';
+        note.className = 'form-note error';
+      }
+    });
+  </script>
+</body>
+</html>

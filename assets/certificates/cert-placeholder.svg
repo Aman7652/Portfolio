@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Certificate Placeholder">
+  <rect width="640" height="420" rx="14" fill="#0f172a"/>
+  <rect x="18" y="18" width="604" height="384" rx="10" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6"/>
+  <circle cx="320" cy="155" r="34" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M308 155 l8 8 16-18" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="228" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#f8fafc" text-anchor="middle">Verified Certificate</text>
+  <text x="320" y="258" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">Drop your PDF, PNG, or JPG into /assets/certificates/ and run convert_certs.py</text>
+</svg>

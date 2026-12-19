@@ -1,0 +1,103 @@
+[
+  {
+    "id": "aws-ecommerce-pipeline",
+    "title": "AWS Data Processing and Analytics System",
+    "category": "Data Engineering",
+    "featured": true,
+    "date": "2026-03",
+    "summary": "Scheduled AWS data-processing workflow using Lambda, S3, Glue, Athena, EC2, and EventBridge for structured storage and SQL reporting.",
+    "problem": "Multi-source operational data required automated scheduled ingestion and separated raw/transformed storage before downstream analytics.",
+    "approach": "Organized raw and transformed data in separate Amazon S3 locations, orchestrated scheduled runs with EventBridge, Lambda, and EC2, and applied AWS Glue transformations with Athena SQL queries.",
+    "result": "Delivered a structured, automated S3-to-Athena analytics workflow ready for downstream business reporting.",
+    "stack": ["Python", "AWS S3", "AWS Lambda", "AWS Glue", "Athena", "EC2", "EventBridge", "SQL"],
+    "images": [
+      "/assets/projects/aws-ecommerce-pipeline/architecture.svg"
+    ],
+    "files": [],
+    "powerBiEmbedUrl": "",
+    "videoUrl": "",
+    "github": "https://github.com/Aman7652",
+    "liveUrl": ""
+  },
+  {
+    "id": "geopolitical-aviation-risk",
+    "title": "Aviation Risk Analysis",
+    "category": "Data Analytics",
+    "featured": true,
+    "date": "2025-11",
+    "summary": "Multi-dataset operational risk analysis covering airline losses, airport disruptions, airspace closures, cancellations, and flight rerouting.",
+    "problem": "Disconnected aviation disruption datasets contained duplicates, missing values, and inconsistent data types blocking reliable risk reporting.",
+    "approach": "Cleaned and standardized records with Python, Pandas, and NumPy, then used MySQL joins, CTEs, window functions, subqueries, and stored procedures to examine airline risk indicators.",
+    "result": "Produced decision-ready operational disruption summaries and airline risk indicators for reporting.",
+    "stack": ["Python", "Pandas", "NumPy", "MySQL", "CTEs", "Window Functions", "Stored Procedures"],
+    "images": [
+      "/assets/projects/geopolitical-aviation-risk/architecture.svg"
+    ],
+    "files": [
+      {
+        "title": "Schema & Analytical Queries",
+        "type": "SQL",
+        "path": "/assets/projects/geopolitical-aviation-risk/files/aviation_risk_schema.sql",
+        "size": "1.3 KB"
+      }
+    ],
+    "powerBiEmbedUrl": "",
+    "videoUrl": "",
+    "github": "https://github.com/Aman7652",
+    "liveUrl": ""
+  },
+  {
+    "id": "business-contact-enrichment",
+    "title": "Business Contact Enrichment Pipeline",
+    "category": "Data Engineering",
+    "featured": false,
+    "date": "2026-01",
+    "summary": "Python collection and enrichment workflow using Flask, Selenium, Playwright, and BeautifulSoup processing ~70,000–75,000 rows into MySQL, Excel, and Google Sheets.",
+    "problem": "Raw business contact records across web sources had duplicates, formatting inconsistencies, and missing fields.",
+    "approach": "Built a Python pipeline with MySQL storage, deduplication, filtering, and format corrections; extracted 4,000+ category-specific records.",
+    "result": "Cleaned and processed ~70,000–75,000 data rows with organized exports to Excel and Google Sheets.",
+    "stack": ["Python", "MySQL", "Flask", "Selenium", "Playwright", "BeautifulSoup", "Excel", "Google Sheets"],
+    "images": [],
+    "files": [],
+    "powerBiEmbedUrl": "",
+    "videoUrl": "",
+    "github": "https://github.com/Aman7652",
+    "liveUrl": ""
+  },
+  {
+    "id": "expense-tracker",
+    "title": "Expense Tracker — Daily Expense Tracker (INR ₹)",
+    "category": "Web & Full-Stack",
+    "featured": false,
+    "date": "2026-10",
+    "summary": "Mobile-first personal finance & budget tracking web app built with Next.js, TypeScript, Tailwind CSS, Supabase Postgres (RLS), Recharts, and Google Sheets webhook sync.",
+    "problem": "Tracking daily INR expenses across categories with real-time budget alerts and automated spreadsheet backup required a unified, mobile-friendly workflow.",
+    "approach": "Built an App Router Next.js + Supabase Auth/Postgres app with 80%/100% monthly budget alert banners, interactive Recharts category/daily charts, CSV export, and Google Apps Script sync.",
+    "result": "Production-ready full-stack tracker with Row Level Security, dark/light themes, and automated Google Sheets synchronization.",
+    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Recharts", "Google Apps Script"],
+    "images": [],
+    "files": [],
+    "powerBiEmbedUrl": "",
+    "videoUrl": "",
+    "github": "https://github.com/Aman7652",
+    "liveUrl": ""
+  },
+  {
+    "id": "cognifyz-powerbi-dashboard",
+    "title": "Power BI Customer & Sales Analytics Dashboard",
+    "category": "Data Analytics",
+    "featured": false,
+    "date": "2025-07",
+    "summary": "Interactive Power BI dashboards and DAX data models built during the Cognifyz Technologies internship.",
+    "problem": "Business teams needed interactive visibility into customer segments and historical sales patterns instead of static spreadsheets.",
+    "approach": "Modeled business data in Power BI, authored custom DAX measures for customer segmentation and sales trends, and organized sprint reporting outputs.",
+    "result": "Delivered interactive dashboards within sprint deadlines to support data-driven business decisions.",
+    "stack": ["Power BI", "DAX", "Data Modeling", "Excel"],
+    "images": [],
+    "files": [],
+    "powerBiEmbedUrl": "",
+    "videoUrl": "",
+    "github": "https://github.com/Aman7652",
+    "liveUrl": ""
+  }
+]
